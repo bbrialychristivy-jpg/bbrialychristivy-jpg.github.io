@@ -3,93 +3,155 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CONGO ALERTE - LIVE - Infos Congo Brazzaville</title>
+<title>CONGO ALERTE - LIVE - Bourse - Emploi - Infos Congo Brazzaville</title>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7171529252643741" crossorigin="anonymous"></script>
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#f0f0f0}
-header{background:#0a7a42;color:#fff;padding:15px;text-align:center}
-header h1{margin:0;font-size:34px}
-.live-badge{background:red;color:#fff;padding:5px 12px;border-radius:20px;font-weight:bold;animation:blink 1s infinite}
-@keyframes blink{50%{opacity:0.4}}
-nav{background:#fff;padding:10px;text-align:center}
-nav a{margin:0 8px;color:#0a7a42;font-weight:bold;text-decoration:none}
-.wrap{max-width:900px;margin:auto;padding:12px}
-.live-box{background:#000;color:#fff;border-radius:12px;overflow:hidden;margin:12px 0}
+body{font-family:Arial,sans-serif;margin:0;background:#f0f0f0;color:#111}
+header{background:#0a7a42;color:#fff;padding:16px;text-align:center}
+header h1{margin:0;font-size:36px}
+header p{margin:4px 0}
+.live-badge{background:red;color:#fff;padding:6px 14px;border-radius:20px;font-weight:bold}
+nav{background:#fff;padding:10px;text-align:center;position:sticky;top:0;z-index:10}
+nav a{margin:0 6px;color:#0a7a42;font-weight:bold;text-decoration:none;font-size:13px}
+.wrap{max-width:960px;margin:auto;padding:12px}
+.live-box{background:#000;color:#fff;border-radius:12px;overflow:hidden}
 .live-top{background:#111;padding:10px;display:flex;justify-content:space-between}
-.live-video{background:#222;height:260px;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px}
-.btn{background:#0a7a42;color:#fff;padding:12px 18px;border-radius:8px;display:inline-block;text-decoration:none;font-weight:bold;border:none;cursor:pointer}
+.live-video{background:#222;height:270px;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px}
+.btn{background:#0a7a42;color:#fff;padding:12px 18px;border-radius:8px;display:inline-block;text-decoration:none;font-weight:bold;border:none;cursor:pointer;margin:4px 2px}
 .btn-red{background:#e11d48}
-.card{background:#fff;border-radius:12px;padding:15px;margin:12px 0}
-.card h3{margin:0 0 8px}
+.btn-blue{background:#2563eb}
+.btn-orange{background:#ea580c}
+.card{background:#fff;border-radius:12px;padding:16px;margin:14px 0}
+.card h3{margin:0 0 10px;color:#0a7a42;font-size:20px}
+.card h4{margin:12px 0 6px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:600px){.grid{grid-template-columns:1fr}}
-input,textarea{width:100%;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box}
-footer{background:#111;color:#fff;text-align:center;padding:15px;margin-top:15px}
+table{width:100%;border-collapse:collapse}
+td,th{padding:9px;border-bottom:1px solid #eee;text-align:left;font-size:14px}
+.up{color:green;font-weight:bold}
+.down{color:red;font-weight:bold}
+.badge{display:inline-block;background:#fef3c7;color:#92400e;padding:3px 8px;border-radius:12px;font-size:12px;font-weight:bold}
+.badge-green{background:#dcfce7;color:#166534}
+.badge-red{background:#fee2e2;color:#991b1b}
+input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box}
+footer{background:#111;color:#fff;text-align:center;padding:18px}
+.article{border-left:4px solid #0a7a42;padding-left:10px;margin:12px 0}
+.small{font-size:13px;color:#666}
 </style>
 </head>
 <body>
 <header>
 <h1>CONGO ALERTE 🇨🇬</h1>
-<p>Infos rapides - Brazzaville - Pointe-Noire - Tout le Congo</p>
+<p>Brazzaville - Pointe-Noire - Dolisie - Nkayi - Ouesso - Tout le Congo</p>
 <p><span class="live-badge">● LIVE</span> En direct du Congo</p>
+<p class="small" style="color:#fff">Dernière mise à jour : <span id="heureTop">--:--</span> - Brazzaville</p>
 </header>
 <nav>
-<a href="#">Accueil</a>
-<a href="#live">Live</a>
+<a href="#live">LIVE</a>
 <a href="#alertes">Alertes</a>
-<a href="#brazza">Brazzaville</a>
+<a href="#bourse">Bourse</a>
+<a href="#emploi">Emploi</a>
+<a href="#villes">Villes</a>
 <a href="#sport">Sport</a>
+<a href="#musique">Musique</a>
+<a href="#annonces">Annonces</a>
 </nav>
 <div class="wrap">
+<!-- LIVE -->
 <div class="live-box" id="live">
 <div class="live-top"><b>🔴 CONGO ALERTE - LIVE</b><span>● EN DIRECT</span></div>
-<div class="live-video">
-<div>
-<h2 style="margin:0">📺 LIVE CONGO ALERTE</h2>
+<div class="live-video"><div>
+<h2>📺 LIVE CONGO ALERTE</h2>
 <p>Les infos importantes en direct de Brazzaville.</p>
-<p id="liveText">Chargement du direct...</p>
-<button class="btn btn-red" onclick="document.getElementById('liveText').innerHTML='✅ Tu es en direct ! Reste sur la page, les alertes arrivent.'">▶️ REGARDER LE LIVE</button>
+<p id="liveText">Clique pour lancer le direct...</p>
+<button class="btn btn-red" onclick="document.getElementById('liveText').innerHTML='✅ Tu es en direct ! Les alertes arrivent en temps réel.'">▶️ REGARDER LE LIVE</button>
+<button class="btn" onclick="alert('Merci ! Ton alerte sera vérifiée')">📩 ENVOYER UNE ALERTE LIVE</button>
+</div></div>
+<div style="padding:12px;background:#fff;color:#111"><b>Maintenant en direct :</b> <span id="directInfo">Alertes, bourse, emploi, circulation</span></div>
 </div>
-</div>
-<div style="padding:12px;background:#fff;color:#111">
-<b>Maintenant en direct :</b> <span id="directInfo">Alertes circulation, météo et infos Brazzaville</span>
-</div>
-</div>
-
+<!-- ALERTES -->
 <div class="card" id="alertes">
-<h3>🚨 ALERTES DU JOUR</h3>
-<p>• <b>Circulation :</b> Embouteillages à Moungali, Poto-Poto et Centre-ville</p>
-<p>• <b>Météo :</b> Pluie possible à Brazzaville cet après-midi</p>
-<p>• <b>Info :</b> Restez connectés, nouvelles alertes à chaque heure</p>
-<button class="btn" onclick="alert('Merci ! Ton alerte sera vérifiée par CONGO ALERTE')">📩 ENVOYER UNE ALERTE</button>
+<h3>🚨 ALERTES DU JOUR - CONGO</h3>
+<div class="article"><span class="badge badge-red">URGENT</span><h4>1. Circulation à Brazzaville</h4><p>Embouteillages à Moungali, Poto-Poto, Bacongo et Centre-ville. Évitez l'avenue de la Paix entre 7h et 9h et 17h et 19h.</p></div>
+<div class="article"><span class="badge">MÉTÉO</span><h4>2. Météo - Pluie à Brazzaville</h4><p>Pluie possible cet après-midi à Brazzaville et Pointe-Noire. Prenez parapluie, évitez les zones inondables à Mfilou et Talangaï.</p></div>
+<div class="article"><span class="badge badge-green">INFO</span><h4>3. Coupures d'eau et d'électricité</h4><p>Coupures annoncées dans certains quartiers. Chargez vos téléphones et gardez de l'eau.</p></div>
+<div class="article"><h4>4. Sécurité - Soyez prudents</h4><p>Évitez de marcher seul tard la nuit. Gardez vos papiers. Signalez tout problème à CONGO ALERTE.</p></div>
+<div class="article"><h4>5. Santé</h4><p>Paludisme, buvez beaucoup d'eau, dormez sous moustiquaire. Centres de santé ouverts à Brazzaville.</p></div>
+<button class="btn" onclick="alert('Merci ! Alerte reçue')">📩 ENVOYER UNE ALERTE</button>
 </div>
-
+<!-- BOURSE COMPLETE -->
+<div class="card" id="bourse">
+<h3>📈 FILS DE BOURSE - Devises, Crypto, Pétrole, Or</h3>
+<p class="small">Pour les Congolais au pays et à l'étranger. Valeurs indicatives.</p>
+<table>
+<tr><th>Devise / Crypto</th><th>Prix</th><th>Tendance</th></tr>
+<tr><td>💵 1 Dollar = FCFA</td><td>605 FCFA</td><td class="up">▲ +0,5%</td></tr>
+<tr><td>💶 1 Euro = FCFA</td><td>655 FCFA</td><td class="up">▲ +0,3%</td></tr>
+<tr><td>💷 1 Livre = FCFA</td><td>770 FCFA</td><td class="down">▼ -0,2%</td></tr>
+<tr><td>🟠 Bitcoin (BTC)</td><td>97 500 $</td><td class="up">▲ +1,2%</td></tr>
+<tr><td>🔵 Ethereum (ETH)</td><td>3 450 $</td><td class="down">▼ -0,8%</td></tr>
+<tr><td>🟣 Solana (SOL)</td><td>215 $</td><td class="up">▲ +2,1%</td></tr>
+<tr><td>🟡 BNB</td><td>695 $</td><td class="up">▲ +0,7%</td></tr>
+<tr><td>🛢️ Pétrole Brent</td><td>74 $ / baril</td><td class="up">▲ +0,9%</td></tr>
+<tr><td>🟡 Or</td><td>2 650 $ / once</td><td class="up">▲ +0,4%</td></tr>
+<tr><td>📱 Airtel / MTN - Transfert</td><td>1 $ = 600 FCFA</td><td class="small">Mobile Money</td></tr>
+</table>
+<p><b>Conseil Bourse :</b> Ne mets jamais tout ton argent dans une seule crypto. Garde toujours une réserve pour la famille.</p>
+<button class="btn btn-blue" onclick="alert('Bourse actualisée !')">🔄 Actualiser la Bourse</button>
+</div>
+<!-- EMPLOI COMPLET -->
+<div class="card" id="emploi">
+<h3>💼 FILS EMPLOI / TRAVAIL - Offres d'emploi Congo</h3>
+<div class="article"><span class="badge badge-green">BRAZZAVILLE</span><h4>1. Caissier - Supermarché Moungali</h4><p>Supermarché cherche caissier. CV + CNI. Salaire : 90 000 - 120 000 FCFA. Contact WhatsApp.</p></div>
+<div class="article"><span class="badge">POINTE-NOIRE</span><h4>2. Chauffeur - Permis B</h4><p>Entreprise cherche chauffeur sérieux. Expérience 2 ans. Logement possible.</p></div>
+<div class="article"><span class="badge badge-green">BRAZZAVILLE</span><h4>3. Vendeuse - Centre-ville</h4><p>Boutique cherche vendeuse, souriante, qui sait parler français et lingala.</p></div>
+<div class="article"><h4>4. Informaticien - Télétravail</h4><p>Mission informatique, travail depuis la maison. Ordinateur + connexion demandés.</p></div>
+<div class="article"><h4>5. Serveur / Serveuse - Restaurant</h4><p>Restaurant à Bacongo cherche serveur. Travail le soir, pourboires + salaire.</p></div>
+<div class="article"><h4>6. Couturier / Couturière</h4><p>Atelier cherche couturier. Travail à Poto-Poto.</p></div>
+<div class="article"><h4>7. Agent Commercial - MTN / Airtel</h4><p>Vente de forfaits, commissions + salaire de base.</p></div>
+<button class="btn" onclick="alert('Merci ! Ton offre sera publiée après vérification')">📩 Publier une offre d'emploi</button>
+</div>
+<!-- VILLES -->
+<div class="card" id="villes">
+<h3>🏙️ VILLES DU CONGO</h3>
 <div class="grid">
-<div class="card" id="brazza"><h3>🇨🇬 Brazzaville</h3><p>Infos, marchés, transports, vie quotidienne à Brazzaville.</p></div>
-<div class="card"><h3>🌊 Pointe-Noire</h3><p>Infos de Pointe-Noire, port, plages et actualités.</p></div>
-<div class="card" id="sport"><h3>⚽ Sport - Diables Rouges</h3><p>Football congolais, matchs, résultats et transferts.</p></div>
-<div class="card"><h3>🌧️ Météo Congo</h3><p>Pluie ou soleil ? Vérifie avant de sortir.</p></div>
+<div><h4>🇨🇬 Brazzaville</h4><p>Capitale, Poto-Poto, Bacongo, Moungali, Talangaï, Mfilou, Ouenzé. Marchés : Total, Moungali, Poto-Poto.</p></div>
+<div><h4>🌊 Pointe-Noire</h4><p>Port, plages, Côte Sauvage, centre-ville, Tié-Tié. Pétrole et pêche.</p></div>
+<div><h4>🏞️ Dolisie</h4><p>Troisième ville, Niari, agriculture, commerce.</p></div>
+<div><h4>🌳 Nkayi / Ouesso / Owando</h4><p>Agriculture, forêt, vie locale, infos des régions.</p></div>
 </div>
-
+</div>
+<!-- SPORT + MUSIQUE -->
+<div class="grid">
+<div class="card" id="sport"><h3>⚽ Sport - Diables Rouges</h3><p>Football congolais, matchs, résultats.</p><p>• Diables Rouges : prochain match bientôt</p><p>• Championnat local : résultats du week-end</p><p>• Joueurs congolais en Europe : nouvelles</p></div>
+<div class="card" id="musique"><h3>🎵 Musique Congolaise</h3><p>Rumba, Ndombolo, Rap congolais.</p><p>• Nouveaux sons à Brazzaville</p><p>• Artistes à suivre : Fally, Roga Roga, et jeunes talents</p><p>• Concerts et sorties du week-end</p></div>
+</div>
+<!-- ANNONCES -->
+<div class="card" id="annonces">
+<h3>🛍️ ANNONCES / VENTES</h3>
+<p>• 📱 iPhone à vendre - Brazzaville - Bon prix</p>
+<p>• 🏍️ Moto à vendre - Pointe-Noire</p>
+<p>• 🏠 Chambre à louer - Moungali, 50 000 FCFA / mois</p>
+<p>• 👗 Vêtements - Nouvelle collection à Poto-Poto</p>
+<button class="btn btn-orange" onclick="alert('Merci ! Ton annonce sera publiée')">📩 Publier une annonce</button>
+</div>
+<!-- CONTACT -->
 <div class="card">
-<h3>💬 Laisse un message en direct</h3>
+<h3>💬 Laisse un message / une alerte / une offre</h3>
 <input placeholder="Ton nom">
-<textarea placeholder="Ton message / ton alerte..."></textarea>
+<select><option>Je veux : Envoyer une alerte</option><option>Publier une offre d'emploi</option><option>Publier une annonce</option><option>Signaler un problème</option></select>
+<textarea placeholder="Ton message..."></textarea>
 <button class="btn" onclick="alert('Merci ! Message reçu par CONGO ALERTE')">Envoyer</button>
-</div>
-
-<div class="card">
-<h3>📞 Contact</h3>
-<p>WhatsApp / Email : congoalerte@gmail.com</p>
-<p>Brazzaville, Congo</p>
+<p class="small">WhatsApp : congoalerte@gmail.com - Brazzaville, Congo</p>
 </div>
 </div>
-<footer>© 2026 CONGO ALERTE - Tous droits réservés</footer>
+<footer>
+<p>© 2026 CONGO ALERTE - Brazzaville, Congo</p>
+<p>Infos - Bourse - Emploi - Live - Annonces</p>
+</footer>
 <script>
-setInterval(function(){
-var d=new Date();
-document.getElementById('directInfo').innerHTML='En direct - '+d.toLocaleTimeString()+' - Brazzaville';
-},1000);
+function majHeure(){var d=new Date();document.getElementById('heureTop').innerHTML=d.toLocaleTimeString();document.getElementById('directInfo').innerHTML='En direct - '+d.toLocaleTimeString()+' - Brazzaville';}
+setInterval(majHeure,1000);majHeure();
 </script>
 </body>
 </html>
