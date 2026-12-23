@@ -1,14 +1,94 @@
-<!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>CONGO ALERTE</title>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7390602354323986" crossorigin="anonymous"></script>
-<meta http-equiv="refresh" content="0; url=/edu-congo-2/">
-<script>window.location.href="/edu-congo-2/"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CONGO ALERTE - LIVE - Infos Congo Brazzaville</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7171529252643741" crossorigin="anonymous"></script>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f0f0f0}
+header{background:#0a7a42;color:#fff;padding:15px;text-align:center}
+header h1{margin:0;font-size:34px}
+.live-badge{background:red;color:#fff;padding:5px 12px;border-radius:20px;font-weight:bold;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:0.4}}
+nav{background:#fff;padding:10px;text-align:center}
+nav a{margin:0 8px;color:#0a7a42;font-weight:bold;text-decoration:none}
+.wrap{max-width:900px;margin:auto;padding:12px}
+.live-box{background:#000;color:#fff;border-radius:12px;overflow:hidden;margin:12px 0}
+.live-top{background:#111;padding:10px;display:flex;justify-content:space-between}
+.live-video{background:#222;height:260px;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px}
+.btn{background:#0a7a42;color:#fff;padding:12px 18px;border-radius:8px;display:inline-block;text-decoration:none;font-weight:bold;border:none;cursor:pointer}
+.btn-red{background:#e11d48}
+.card{background:#fff;border-radius:12px;padding:15px;margin:12px 0}
+.card h3{margin:0 0 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+input,textarea{width:100%;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box}
+footer{background:#111;color:#fff;text-align:center;padding:15px;margin-top:15px}
+</style>
 </head>
 <body>
-<p>CONGO ALERTE - Redirection...</p>
-<a href="/edu-congo-2/">Clique ici si tu n'es pas redirigé</a>
+<header>
+<h1>CONGO ALERTE 🇨🇬</h1>
+<p>Infos rapides - Brazzaville - Pointe-Noire - Tout le Congo</p>
+<p><span class="live-badge">● LIVE</span> En direct du Congo</p>
+</header>
+<nav>
+<a href="#">Accueil</a>
+<a href="#live">Live</a>
+<a href="#alertes">Alertes</a>
+<a href="#brazza">Brazzaville</a>
+<a href="#sport">Sport</a>
+</nav>
+<div class="wrap">
+<div class="live-box" id="live">
+<div class="live-top"><b>🔴 CONGO ALERTE - LIVE</b><span>● EN DIRECT</span></div>
+<div class="live-video">
+<div>
+<h2 style="margin:0">📺 LIVE CONGO ALERTE</h2>
+<p>Les infos importantes en direct de Brazzaville.</p>
+<p id="liveText">Chargement du direct...</p>
+<button class="btn btn-red" onclick="document.getElementById('liveText').innerHTML='✅ Tu es en direct ! Reste sur la page, les alertes arrivent.'">▶️ REGARDER LE LIVE</button>
+</div>
+</div>
+<div style="padding:12px;background:#fff;color:#111">
+<b>Maintenant en direct :</b> <span id="directInfo">Alertes circulation, météo et infos Brazzaville</span>
+</div>
+</div>
+
+<div class="card" id="alertes">
+<h3>🚨 ALERTES DU JOUR</h3>
+<p>• <b>Circulation :</b> Embouteillages à Moungali, Poto-Poto et Centre-ville</p>
+<p>• <b>Météo :</b> Pluie possible à Brazzaville cet après-midi</p>
+<p>• <b>Info :</b> Restez connectés, nouvelles alertes à chaque heure</p>
+<button class="btn" onclick="alert('Merci ! Ton alerte sera vérifiée par CONGO ALERTE')">📩 ENVOYER UNE ALERTE</button>
+</div>
+
+<div class="grid">
+<div class="card" id="brazza"><h3>🇨🇬 Brazzaville</h3><p>Infos, marchés, transports, vie quotidienne à Brazzaville.</p></div>
+<div class="card"><h3>🌊 Pointe-Noire</h3><p>Infos de Pointe-Noire, port, plages et actualités.</p></div>
+<div class="card" id="sport"><h3>⚽ Sport - Diables Rouges</h3><p>Football congolais, matchs, résultats et transferts.</p></div>
+<div class="card"><h3>🌧️ Météo Congo</h3><p>Pluie ou soleil ? Vérifie avant de sortir.</p></div>
+</div>
+
+<div class="card">
+<h3>💬 Laisse un message en direct</h3>
+<input placeholder="Ton nom">
+<textarea placeholder="Ton message / ton alerte..."></textarea>
+<button class="btn" onclick="alert('Merci ! Message reçu par CONGO ALERTE')">Envoyer</button>
+</div>
+
+<div class="card">
+<h3>📞 Contact</h3>
+<p>WhatsApp / Email : congoalerte@gmail.com</p>
+<p>Brazzaville, Congo</p>
+</div>
+</div>
+<footer>© 2026 CONGO ALERTE - Tous droits réservés</footer>
+<script>
+setInterval(function(){
+var d=new Date();
+document.getElementById('directInfo').innerHTML='En direct - '+d.toLocaleTimeString()+' - Brazzaville';
+},1000);
+</script>
 </body>
 </html>
