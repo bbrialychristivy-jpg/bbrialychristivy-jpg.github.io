@@ -3,90 +3,83 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CONGO ALERTE - Live, Actualités Congo Brazzaville | Brialy Christ Ivy</title>
-<meta name="description" content="Congo Alerte : live en direct, actualités de Brazzaville, Pointe-Noire et tout le Congo, bourse, travail et éducation. Par Brialy Christ Ivy.">
+<title>CONGO ALERTE - Live et Actualités Congo Brazzaville</title>
+<meta name="description" content="Congo Alerte par Brialy Christ Ivy à Brazzaville : live en direct, actualités du Congo et du monde, santé, bourse, travail et éducation.">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7171529252643741" crossorigin="anonymous"></script>
 <style>
-*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#f1f3f6;color:#1c2430;line-height:1.6}
-header{background:linear-gradient(90deg,#009543 0 38%,#fbde4a 38% 62%,#dc241f 62%);padding:26px 14px;text-align:center}
-.logo{background:rgba(0,0,0,.76);color:#fff;display:inline-block;padding:16px 26px;border-radius:18px}
-.logo h1{margin:0;font-size:32px}.logo p{margin:4px 0 0}
-nav{background:#0b1220;padding:10px;text-align:center;position:sticky;top:0;z-index:9}
-nav a{color:#fff;text-decoration:none;font-weight:bold;margin:4px 8px;display:inline-block}
-nav a:hover{color:#fbde4a}
-.wrap{max-width:1000px;margin:auto;padding:16px}
-.card{background:#fff;border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 3px 12px rgba(0,0,0,.08)}
-h2{color:#007a38;border-left:6px solid #dc241f;padding-left:10px;margin-top:0}
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#eef1f5;color:#16202e;line-height:1.6}
+.top{background:#071426;color:#fff;padding:18px 14px;text-align:center}
+.top h1{margin:0;font-size:34px;letter-spacing:1px}.top p{margin:5px 0 0;color:#dbe7f5}
+.flag{height:8px;background:linear-gradient(90deg,#009543 0 38%,#fbde4a 38% 62%,#dc241f 62%)}
+nav{background:#0b1e38;padding:11px;text-align:center;position:sticky;top:0;z-index:9}
+nav a{color:#fff;text-decoration:none;font-weight:bold;margin:4px 9px;display:inline-block}
+nav a:hover{color:#fbde4a}.badge{background:#dc241f;border-radius:20px;padding:2px 8px}
+.wrap{max-width:1020px;margin:auto;padding:16px}
+.card{background:#fff;border-radius:16px;padding:23px;margin:16px 0;box-shadow:0 3px 12px rgba(0,0,0,.08)}
+h2{color:#0b3d91;border-left:6px solid #dc241f;padding-left:10px;margin-top:0}
 .btn{display:inline-block;background:#dc241f;color:#fff!important;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:bold;border:0;cursor:pointer;font-size:16px}
-.btn.green{background:#009543}.livebox{width:100%;height:520px;border:0;border-radius:14px;background:#000}
-.news a{color:#007a38;font-weight:bold}.news li{margin:10px 0}
-footer{background:#0b1220;color:#fff;text-align:center;padding:24px}footer a{color:#fbde4a}
-input{padding:12px;border-radius:10px;border:1px solid #ccc;width:100%;max-width:360px;font-size:16px}
+.livebox{width:100%;height:540px;border:0;border-radius:14px;background:#000}
+input{padding:12px;border-radius:10px;border:1px solid #bbb;width:100%;max-width:380px;font-size:16px}
+.news li{margin:11px 0}.news a{color:#0b3d91;font-weight:bold}
+footer{background:#071426;color:#fff;text-align:center;padding:24px}footer a{color:#fbde4a}
 </style>
 </head>
 <body>
-<header><div class="logo"><h1>🇨🇬 CONGO ALERTE</h1><p>Brazzaville, Pointe-Noire et tout le Congo, informés en direct</p><p>Live - Actualités - Bourse - Travail</p></div></header>
+<div class="top"><h1>🇨🇬 CONGO ALERTE</h1><p>Brazzaville, Pointe-Noire et tout le Congo, informés en direct</p></div>
+<div class="flag"></div>
 <nav>
-<a href="#live">🔴 Live</a><a href="#actualites">Actualités</a><a href="#congo">Congo</a><a href="#monde">Monde</a><a href="#sante">Santé</a><a href="#bourse">Bourse</a><a href="#travail">Travail</a><a href="#education">Éducation</a><a href="#apropos">À propos</a>
+<a href="#live"><span class="badge">LIVE</span> Live</a>
+<a href="#actualites">Actualités en direct</a>
+<a href="#guerre">Guerre / Monde</a>
+<a href="#sante">Santé</a>
+<a href="#bourse">Bourse</a>
+<a href="#travail">Travail</a>
+<a href="#education">Éducation</a>
+<a href="#apropos">À propos</a>
 </nav>
 <div class="wrap">
 
 <section class="card" id="live">
 <h2>🔴 Live Congo Alerte + chat des abonnés</h2>
-<p>Écris ton prénom, puis clique sur Rejoindre. Autorise la caméra et le micro si tu veux parler, ou reste en spectateur et écris dans le chat.</p>
-<p><input id="prenom" placeholder="Ton prénom, exemple : Brialy"></p>
+<p>Écris ton prénom, clique sur Rejoindre, autorise la caméra et le micro si tu veux parler. Tu peux aussi rester en spectateur et écrire dans le chat.</p>
+<p><input id="prenom" placeholder="Ton prénom"></p>
 <p><button class="btn" onclick="rejoindre()">🔴 Rejoindre le live</button></p>
 <div id="zoneLive"></div>
 </section>
 
 <section class="card" id="actualites">
-<h2>📰 Actualités automatiques</h2>
-<p>Les dernières nouvelles, mises à jour automatiquement :</p>
+<h2>📰 Actualités en direct</h2>
 <ul class="news" id="newsList"><li>Chargement des actualités...</li></ul>
 </section>
 
-<section class="card" id="congo"><h2>🇨🇬 Congo</h2><p>Suivez l'actualité de Brazzaville, Pointe-Noire, Dolisie, Nkayi et toutes les villes du Congo-Brazzaville : politique, société, sport, culture et vie quotidienne. Rejoignez le live pour en discuter en direct avec Brialy et les abonnés.</p></section>
-
-<section class="card" id="monde"><h2>🌍 Monde</h2><p>Les grandes informations internationales qui concernent aussi les Congolais : Afrique, France, diaspora, économie mondiale et grands événements sportifs.</p></section>
-
-<section class="card" id="sante"><h2>🏥 Santé</h2><p>Conseils santé, prévention et informations utiles pour les familles congolaises. En cas de maladie grave, allez toujours à l'hôpital ou chez un médecin.</p></section>
-
-<section class="card" id="bourse"><h2>📈 Bourse et argent</h2><p>Suivez les marchés, le pétrole, le dollar et l'euro. Le Congo dépend beaucoup du pétrole, donc quand le prix du baril bouge, ça concerne aussi Brazzaville et Pointe-Noire.</p><p><a href="https://www.boursorama.com" target="_blank">Voir la bourse en direct</a></p></section>
-
-<section class="card" id="travail"><h2>💼 Travail</h2><p>Tu cherches du travail à Brazzaville ? Lis notre guide complet : CV, où chercher, entretien et arnaques à éviter.</p><p><a class="btn green" href="trouver-travail-brazzaville.html">Lire le guide travail</a></p></section>
-
-<section class="card" id="education"><h2>🎓 Éducation et bourses</h2><p>Conseils pour les élèves et étudiants congolais : BAC, université Marien Ngouabi, bourses d'études et orientation. Pose tes questions dans le live.</p></section>
+<section class="card" id="guerre"><h2>🌍 Guerre / Monde</h2><p>Les grandes informations du monde et de l'Afrique qui concernent les Congolais, expliquées simplement, et discutées en direct dans le live.</p></section>
+<section class="card" id="sante"><h2>🏥 Santé</h2><p>Prévention et conseils santé pour les familles congolaises. En cas de maladie grave, allez à l'hôpital ou chez un médecin.</p></section>
+<section class="card" id="bourse"><h2>📈 Bourse</h2><p>Pétrole, dollar, euro et marchés : quand le prix du pétrole bouge, ça concerne aussi le Congo, Brazzaville et Pointe-Noire.</p></section>
+<section class="card" id="travail"><h2>💼 Travail</h2><p>Tu cherches du travail à Brazzaville ? Lis notre guide complet.</p><p><a class="btn" href="trouver-travail-brazzaville.html">Guide : trouver du travail</a></p></section>
+<section class="card" id="education"><h2>🎓 Éducation</h2><p>BAC, université Marien Ngouabi, bourses d'études et conseils pour les élèves et étudiants congolais.</p></section>
 
 <section class="card" id="apropos">
-<h2>👤 À propos</h2>
-<p>Je m'appelle <b>Brialy Christ Ivy</b>, je suis à Brazzaville, en République du Congo. J'ai créé Congo Alerte pour informer les Congolais en direct, aider les jeunes pour le travail et les études, et discuter ensemble dans le live.</p>
-<p>Contact : <b>congoalerte@gmail.com</b></p>
-</section>
-
-<section class="card" id="confidentialite">
-<h2>🔒 Confidentialité</h2>
-<p>Ce site utilise Google AdSense. <a href="privacy.html">Lire la politique complète</a></p>
+<h2>À propos</h2>
+<p>Je m'appelle <b>Brialy Christ Ivy</b>, à Brazzaville, République du Congo. J'ai créé Congo Alerte pour informer les Congolais en direct et aider les jeunes pour le travail et les études.</p>
+<h3>Contact</h3>
+<p>Pour une question, une information ou une demande de bourse : <b>congoalerte@gmail.com</b></p>
+<p><a href="#apropos">Page À propos complète</a></p>
+<h3>Confidentialité</h3>
+<p>Ce site utilise Google AdSense pour afficher des publicités. Google peut utiliser des cookies pour personnaliser les annonces. <a href="privacy.html">Politique complète</a></p>
 </section>
 
 </div>
-<footer>
-<p>© 2026 Congo Alerte - Brialy Christ Ivy, Brazzaville</p>
-<p><a href="#live">Live</a> | <a href="#apropos">À propos</a> | <a href="privacy.html">Politique de confidentialité</a></p>
-</footer>
+<footer><p>© 2026 Congo Alerte - Brialy Christ Ivy, Brazzaville</p><p><a href="#live">Live</a> | <a href="#apropos">À propos</a> | <a href="privacy.html">Politique de confidentialité</a></p></footer>
 <script>
 function rejoindre(){
-  var nom=document.getElementById('prenom').value.trim()||'Abonné Congo Alerte';
-  var url='https://meet.jit.si/CongoAlerteLiveBrialy2026#userInfo.displayName=%22'+encodeURIComponent(nom)+'%22&config.prejoinPageEnabled=false';
-  document.getElementById('zoneLive').innerHTML='<iframe class="livebox" src="'+url+'" allow="camera; microphone; fullscreen; display-capture; autoplay"></iframe><p>Si le live ne s\u2019affiche pas, <a href="'+url+'" target="_blank">clique ici pour ouvrir le live</a>.</p>';
+ var nom=document.getElementById('prenom').value.trim()||'Abonné Congo Alerte';
+ var url='https://meet.jit.si/CongoAlerteLiveBrialy2026#userInfo.displayName=%22'+encodeURIComponent(nom)+'%22&config.prejoinPageEnabled=false';
+ document.getElementById('zoneLive').innerHTML='<iframe class="livebox" src="'+url+'" allow="camera; microphone; fullscreen; display-capture; autoplay"></iframe><p><a href="'+url+'" target="_blank">Ouvrir le live en plein écran</a></p>';
 }
 fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://www.rfi.fr/fr/afrique/rss'))
 .then(function(r){return r.json();})
-.then(function(d){
-  var html='';
-  d.items.slice(0,10).forEach(function(it){html+='<li><a href="'+it.link+'" target="_blank">'+it.title+'</a></li>';});
-  document.getElementById('newsList').innerHTML=html||'<li>Actualités bientôt disponibles.</li>';
-})
-.catch(function(){document.getElementById('newsList').innerHTML='<li><a href="https://www.rfi.fr/fr/afrique/" target="_blank">Lire les actualités RFI Afrique</a></li><li><a href="https://www.france24.com/fr/afrique/" target="_blank">Lire les actualités France 24</a></li>';});
+.then(function(d){var h='';d.items.slice(0,10).forEach(function(it){h+='<li><a href="'+it.link+'" target="_blank">'+it.title+'</a></li>';});document.getElementById('newsList').innerHTML=h;})
+.catch(function(){document.getElementById('newsList').innerHTML='<li><a href="https://www.rfi.fr/fr/afrique/" target="_blank">Actualités RFI Afrique</a></li><li><a href="https://www.france24.com/fr/afrique/" target="_blank">Actualités France 24 Afrique</a></li>';});
 </script>
 </body>
 </html>
