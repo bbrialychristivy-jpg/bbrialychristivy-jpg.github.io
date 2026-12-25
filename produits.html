@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Produits</title>
+<style>
+body { font-family: Arial, sans-serif; background: #f2f7f2; margin: 0; padding: 20px; }
+h1 { text-align: center; color: #1b5e20; }
+#liste { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; }
+.carte { background: white; border-radius: 12px; padding: 15px; width: 220px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+.carte img { width: 100%; height: 180px; object-fit: cover; border-radius: 8px; }
+.nom { font-size: 20px; font-weight: bold; color: #222; margin-top: 10px; }
+.prix { font-size: 18px; color: #1b5e20; margin-top: 10px; }
+button { background: #1b5e20; color: white; border: none; border-radius: 8px; padding: 10px 20px; font-size: 16px; margin-top: 15px; cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>Nos produits</h1>
+<div id="liste">Chargement...</div>
+<script>
+fetch("https://congo-alerte-default-rtdb.firebaseio.com/produits.json")
+.then(function(reponse) { return reponse.json(); })
+.then(function(produits) {
+  var html = "";
+  for (var id in produits) {
+    html += '<div class="carte"><img src="' + produits[id].image + '"><div class="nom">' + produits[id].nom + '</div><div class="prix">' + produits[id].prix + ' FCFA</div><button>Commander</button></div>';
+  }
+  document.getElementById("liste").innerHTML = html;
+});
+</script>
+</body>
+</html>
