@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rubrique - CONGO ALERTE</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7171529252643741" crossorigin="anonymous"></script>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#eef1f5;color:#16202e;line-height:1.6}
+.top{background:#071426;color:#fff;padding:20px;text-align:center}.top h1{margin:0}
+.flag{height:8px;background:linear-gradient(90deg,#009543 0 38%,#fbde4a 38% 62%,#dc241f 62%)}
+nav{background:#0b1e38;padding:11px;text-align:center}
+nav a{color:#fff;text-decoration:none;font-weight:bold;margin:4px 8px;display:inline-block}
+.wrap{max-width:950px;margin:auto;padding:16px}
+.card{background:#fff;border-radius:16px;padding:24px;margin:16px 0}
+h2{color:#0b3d91;border-left:6px solid #dc241f;padding-left:10px}
+.btn{display:inline-block;background:#dc241f;color:#fff!important;padding:11px 16px;border-radius:10px;text-decoration:none;font-weight:bold;margin:4px 4px 4px 0}
+.btn.green{background:#25D366}
+.news li{margin:14px 0}.news a{color:#0b3d91;font-weight:bold;font-size:17px}
+.date{color:#666;font-size:13px}
+footer{background:#071426;color:#fff;text-align:center;padding:22px}footer a{color:#fbde4a}
+</style>
+</head>
+<body>
+<div class="top"><h1>🇨🇬 CONGO ALERTE</h1><p>Brazzaville, Pointe-Noire et tout le Congo, informés en direct</p></div>
+<div class="flag"></div>
+<nav>
+<a href="index.html">🔴 Live</a>
+<a href="rubrique.html?cat=actualites">Actualités en direct</a>
+<a href="rubrique.html?cat=guerre">Guerre / Monde</a>
+<a href="rubrique.html?cat=sante">Santé</a>
+<a href="rubrique.html?cat=bourse">Bourse</a>
+<a href="trouver-travail-brazzaville.html">Travail</a>
+<a href="rubrique.html?cat=education">Éducation</a>
+<a href="rubrique.html?cat=vente">Vente</a>
+<a href="apropos.html">À propos</a>
+</nav>
+<div class="wrap"><div class="card">
+<p><a class="btn" href="index.html">← Retour à l'accueil</a></p>
+<h2 id="titre">Chargement...</h2>
+<p id="intro"></p>
+<div id="liens"></div>
+<ul class="news" id="newsList"><li>Chargement des informations automatiques...</li></ul>
+<p class="date">Page mise à jour automatiquement toutes les 5 minutes. Sources : RFI, France 24, BBC Afrique.</p>
+</div></div>
+<footer>© 2026 Congo Alerte - Brialy Christivy, Brazzaville<br><a href="index.html">Accueil</a> | <a href="apropos.html">À propos</a> | <a href="privacy.html">Politique de confidentialité</a></footer>
+<script>
+var cats={
+actualites:{t:"📰 Actualités en direct",i:"Toutes les dernières informations du Congo, de l'Afrique et du monde, mises à jour automatiquement.",f:["https://www.rfi.fr/fr/afrique/rss","https://www.france24.com/fr/afrique/rss","https://feeds.bbci.co.uk/afrique/rss.xml"]},
+guerre:{t:"🌍 Guerre / Monde",i:"Guerres, politique internationale et grandes informations du monde qui concernent les Congolais.",f:["https://www.rfi.fr/fr/monde/rss","https://www.france24.com/fr/monde/rss"]},
+sante:{t:"🏥 Santé",i:"Santé, prévention, maladies et conseils pour les familles. En cas de maladie grave, allez à l'hôpital.",f:["https://www.rfi.fr/fr/science/rss","https://www.france24.com/fr/sante/rss"]},
+bourse:{t:"📈 Bourse et argent",i:"Pétrole, dollar, euro, marchés et économie. Quand le pétrole bouge, le Congo est concerné.",f:["https://www.rfi.fr/fr/economie/rss","https://www.france24.com/fr/economie/rss"]},
+education:{t:"🎓 Éducation",i:"École, BAC, université Marien Ngouabi, bourses d'études et conseils pour les jeunes congolais.",f:["https://www.rfi.fr/fr/afrique/rss"]},
+vente:{t:"🛒 Vente",i:"Tu veux vendre un téléphone, une moto, un terrain, des vêtements ou proposer un service à Brazzaville ? Contacte Congo Alerte, on publie ton annonce dans le live et sur le site.",f:[]}
+};
+var cat=new URLSearchParams(location.search).get("cat")||"actualites";
+var c=cats[cat]||cats.actualites;
+document.title=c.t+" - CONGO ALERTE";
+document.getElementById("titre").textContent=c.t;
+document.getElementById("intro").textContent=c.i;
+if(cat==="vente"){
+ document.getElementById("liens").innerHTML='<a class="btn green" href="https://wa.me/242069977131" target="_blank">💬 Vendre sur WhatsApp 06 997 71 31</a><a class="btn green" href="https://wa.me/242040124749" target="_blank">💬 WhatsApp 04 012 47 49</a><a class="btn" href="index.html">🔴 Annoncer dans le live</a>';
+ document.getElementById("newsList").innerHTML="<li><b>Comment vendre :</b> envoie la photo de ton article, le prix et ton quartier sur WhatsApp.</li><li><b>Attention :</b> ne paie jamais avant de voir l'article en vrai. Rencontre le vendeur dans un lieu public.</li>";
+}
+function charger(){
+ if(!c.f.length)return;
+ var promesses=c.f.map(function(u){return fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(u)).then(function(r){return r.json();}).catch(function(){return{items:[]};});});
+ Promise.all(promesses).then(function(res){
+  var items=[];
+  res.forEach(function(d){if(d.items)items=items.concat(d.items);});
+  items.sort(function(a,b){return new Date(b.pubDate)-new Date(a.pubDate);});
+  var h="";
+  items.slice(0,25).forEach(function(it){h+='<li><a href="'+it.link+'" target="_blank">'+it.title+'</a><br><span class="date">'+(it.pubDate||"")+'</span></li>';});
+  document.getElementById("newsList").innerHTML=h||"<li>Informations bientôt disponibles, actualise la page.</li>";
+ });
+}
+charger();
+setInterval(charger,300000);
+</script>
+</body>
+</html>
