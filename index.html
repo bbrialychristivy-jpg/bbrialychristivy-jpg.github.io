@@ -16,7 +16,8 @@ main{max-width:950px;margin:auto;padding:18px}
 section{background:#fff;border-radius:14px;padding:22px;margin-bottom:18px;box-shadow:0 2px 8px #0002;display:none}
 section.visible{display:block}
 h2{border-left:6px solid #c00;padding-left:10px}
-.btn{background:#c00;color:#fff;border:0;padding:13px 20px;border-radius:8px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+.btn{background:#c00;color:#fff;border:0;padding:13px 20px;border-radius:8px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block;margin:4px 4px 4px 0}
+.suppr{background:#555}
 input{width:100%;padding:13px;margin:10px 0;border:1px solid #ccc;border-radius:8px}
 .news p,.liens p{border-bottom:1px solid #eee;padding:10px 0}
 .news a,.liens a{color:#0645ad;text-decoration:none;font-weight:bold}
@@ -31,7 +32,7 @@ footer{background:#111;color:#fff;text-align:center;padding:25px}
 <main id="contenu"></main>
 <footer>© Congo Alerte - Brazzaville, République du Congo</footer>
 <script>
-var DB="https://congo-alerte-default-rtdb.firebaseio.com/produits.json";
+var DB="https://congo-alerte-default-rtdb.firebaseio.com/produits";
 var pages=[
 ["🔴 Live","live","<p>Écris ton prénom, clique sur Rejoindre, autorise la caméra et le micro si tu veux parler. Tu peux aussi rester en spectateur.</p><input id='prenom' placeholder='Ton prénom'><button class='btn' onclick='live()'>Rejoindre le live</button>","",[]],
 ["Actualités en direct","actus","<p>Les dernières informations du Congo, mises à jour automatiquement.</p>","actualité Congo",["Actualités Brazzaville","Actualités Pointe-Noire","Politique Congo","Football Diables Rouges","Météo Brazzaville","Faits divers Congo","Économie Congo"]],
@@ -42,7 +43,7 @@ var pages=[
 ["Éducation","education","<p>BAC, université Marien Ngouabi, bourses d'études et conseils pour élèves et étudiants congolais.</p>","éducation bourse études Congo",["Résultats BAC Congo","Université Marien Ngouabi","Bourses d'études à l'étranger","Concours d'entrée Congo","Résultats BEPC Congo","Étudier en France","Formation informatique Brazzaville"]],
 ["Boutique","boutique","<p>Les articles publiés par les vendeurs, avec photo, vidéo et prix.</p>","vente produits Brazzaville",["Téléphones à vendre Brazzaville","Voitures à vendre Congo","Terrains à vendre Brazzaville","Maisons à louer Brazzaville","Motos à vendre Congo","Ordinateurs à vendre","Vêtements Brazzaville"]],
 ["Achat","achat","<p>Choisis un article et clique sur Acheter sur WhatsApp pour parler directement au vendeur.</p>","achat vente Congo",["Acheter téléphone Brazzaville","Acheter voiture Congo","Acheter terrain Congo","Location maison Brazzaville","Acheter moto Congo","Acheter ordinateur","Prix des produits au Congo"]],
-["Vente","vente","<h3>📢 Publier mon article à vendre</h3><input id='pTitre' placeholder='Nom de l article (ex : Téléphone Samsung)'><input id='pPrix' type='number' placeholder='Prix en FCFA (ex : 50000)'><input id='pVille' placeholder='Ville (ex : Brazzaville)'><input id='pTel' placeholder='Ton numéro WhatsApp (ex : 061234567)'><p>📷 Photo de l article :</p><input id='pPhoto' type='file' accept='image/*'><p>🎥 Vidéo courte de l article (si tu veux) :</p><input id='pVideo' type='file' accept='video/*'><button class='btn' onclick='publier()'>Publier mon article</button><p id='pMsg'></p>","commerce Brazzaville",["Vendre sur WhatsApp","Vendre sa voiture Congo","Vendre son terrain","Vendre son téléphone","Petites annonces Congo","Commerce Brazzaville","Créer une boutique en ligne"]],
+["Vente","vente","<h3>📢 Publier mon article à vendre</h3><input id='pTitre' placeholder='Nom de l article (ex : Téléphone Samsung)'><input id='pPrix' type='number' placeholder='Prix en FCFA (ex : 50000)'><input id='pVille' placeholder='Ville (ex : Brazzaville)'><input id='pTel' placeholder='Ton numéro WhatsApp (ex : 061234567)'><input id='pCode' placeholder='🔑 Code secret pour supprimer plus tard (ex : 1234)'><p>📷 Photo de l article :</p><input id='pPhoto' type='file' accept='image/*'><p>🎥 Vidéo courte de l article (si tu veux) :</p><input id='pVideo' type='file' accept='video/*'><button class='btn' onclick='publier()'>Publier mon article</button><p id='pMsg'></p>","commerce Brazzaville",["Vendre sur WhatsApp","Vendre sa voiture Congo","Vendre son terrain","Vendre son téléphone","Petites annonces Congo","Commerce Brazzaville","Créer une boutique en ligne"]],
 ["À propos","apropos","<p>Congo Alerte informe Brazzaville, Pointe-Noire et tout le Congo, en direct : actualités, live, travail, éducation, santé et boutique.</p>","",[]],
 ["Contact","contact","<p>Écris-nous directement sur WhatsApp.</p><p><a class='btn' href='https://wa.me/242061641973'>Nous contacter</a></p>","",[]]
 ];
@@ -85,23 +86,31 @@ r2.readAsDataURL(fichier);}
 function publier(){
 var titre=document.getElementById("pTitre").value.trim(),prix=document.getElementById("pPrix").value.trim(),
 ville=document.getElementById("pVille").value.trim(),tel=document.getElementById("pTel").value.trim(),
-msg=document.getElementById("pMsg");
-if(!titre||!prix||!tel){msg.textContent="⚠️ Mets au moins le nom, le prix et ton numéro WhatsApp.";return;}
+code=document.getElementById("pCode").value.trim(),msg=document.getElementById("pMsg");
+if(!titre||!prix||!tel||!code){msg.textContent="⚠️ Mets le nom, le prix, ton numéro WhatsApp et ton code secret.";return;}
 msg.textContent="⏳ Publication en cours...";
 lire(document.getElementById("pPhoto").files[0],function(photo){
 lire(document.getElementById("pVideo").files[0],function(video){
 if(photo===null||video===null){msg.textContent="";return;}
-fetch(DB,{method:"POST",body:JSON.stringify({titre:titre,prix:prix,ville:ville,tel:tel,photo:photo,video:video,date:Date.now()})})
-.then(function(r){if(!r.ok)throw 0;msg.textContent="✅ Ton article est publié ! Va voir dans Boutique.";afficher();})
+fetch(DB+".json",{method:"POST",body:JSON.stringify({titre:titre,prix:prix,ville:ville,tel:tel,code:code,photo:photo,video:video,date:Date.now()})})
+.then(function(r){if(!r.ok)throw 0;msg.textContent="✅ Ton article est publié ! Garde bien ton code secret : "+code;afficher();})
 .catch(function(){msg.textContent="❌ Ça n a pas marché, réessaie.";});
 });});}
+function supprimer(id,code){
+var c=prompt("🔑 Écris ton code secret pour supprimer cet article :");
+if(c===null)return;
+if(code&&c!==code){alert("❌ Code secret incorrect. Seul le vendeur peut supprimer son article.");return;}
+if(!confirm("Supprimer cet article ?"))return;
+fetch(DB+"/"+id+".json",{method:"DELETE"}).then(function(){alert("✅ Article supprimé.");afficher();});
+}
 function afficher(){
-fetch(DB).then(function(r){return r.json()}).then(function(d){
-var liste=d?Object.values(d).filter(function(p){return p&&p.titre}).sort(function(a,b){return b.date-a.date}):[];
+fetch(DB+".json").then(function(r){return r.json()}).then(function(d){
+var liste=d?Object.keys(d).map(function(id){var p=d[id];p.id=id;return p})
+.filter(function(p){return p&&p.titre}).sort(function(a,b){return b.date-a.date}):[];
 var html="<h3>🛍️ Articles publiés par les vendeurs</h3>"+(liste.length?liste.map(function(p){
 var media=p.video?"<video controls src='"+p.video+"'></video>":(p.photo?"<img src='"+p.photo+"'>":"");
 var tel=(""+p.tel).replace(/\D/g,"");if(tel.length===9)tel="242"+tel;
-return "<div class='carte'>"+media+"<h3>"+p.titre+"</h3><p><b>"+Number(p.prix).toLocaleString("fr-FR")+" FCFA</b> - "+(p.ville||"")+"</p><a class='btn' target='_blank' href='https://wa.me/"+tel+"?text="+encodeURIComponent("Bonjour, je veux acheter : "+p.titre+" à "+p.prix+" FCFA")+"'>Acheter sur WhatsApp</a></div>";
+return "<div class='carte'>"+media+"<h3>"+p.titre+"</h3><p><b>"+Number(p.prix).toLocaleString("fr-FR")+" FCFA</b> - "+(p.ville||"")+"</p><a class='btn' target='_blank' href='https://wa.me/"+tel+"?text="+encodeURIComponent("Bonjour, je veux acheter : "+p.titre+" à "+p.prix+" FCFA")+"'>Acheter sur WhatsApp</a><button class='btn suppr' onclick=\"supprimer('"+p.id+"','"+(p.code||"")+"')\">🗑️ Supprimer</button></div>";
 }).join(""):"<p>Aucun article publié pour le moment. Sois le premier dans Vente !</p>");
 document.getElementById("grille-boutique").innerHTML=html;
 document.getElementById("grille-achat").innerHTML=html;
@@ -111,4 +120,4 @@ var k=0,im=document.getElementById("defil");
 function def(){im.style.opacity=0;setTimeout(function(){im.src=imgs[k];im.onload=function(){im.style.opacity=.35};k=(k+1)%imgs.length},400)}
 def();setInterval(def,3500);ouvrir(1);afficher();
 </script></body></html>
-Quand c'est terminé, écris-moi seulement : *fait*
+Après, on testera : publier un article avec un code, puis le supprimer.
