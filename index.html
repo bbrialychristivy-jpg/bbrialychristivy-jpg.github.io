@@ -30,7 +30,7 @@ footer{background:#111;color:#fff;text-align:center;padding:25px}
 <div class="bande"></div>
 <nav id="menu"></nav>
 <main id="contenu"></main>
-<footer>© Congo Alerte - Par BANGALA Brialy Christivy - Brazzaville, République du Congo<br>👁️ Visites : <b id="visites">...</b></footer>
+<footer>© Congo Alerte - Par BANGALA Brialy Christivy - Brazzaville, République du Congo<br>👁️ Visites : <b id="visites">...</b> &nbsp; 📱 Téléphones : <b id="telephones">...</b></footer>
 <script>
 var DB="https://congo-alerte-default-rtdb.firebaseio.com/produits";
 var articles="<p>Bienvenue dans les articles de <b>Congo Alerte</b>, écrits par <b>BANGALA Brialy Christivy</b> pour les Congolais de Brazzaville, de Pointe-Noire et de tout le pays.</p>"
@@ -135,7 +135,14 @@ fetch(url).then(function(r){return r.json()}).then(function(n){
 n=(Number(n)||0)+1;
 document.getElementById("visites").textContent=n.toLocaleString("fr-FR");
 fetch(url,{method:"PUT",body:JSON.stringify(n)});
-}).catch(function(){document.getElementById("visites").textContent="1";});}
+}).catch(function(){document.getElementById("visites").textContent="1";});
+var id=localStorage.getItem("appareilCongoAlerte");
+if(!id){id="a"+Date.now()+Math.floor(Math.random()*1000000);localStorage.setItem("appareilCongoAlerte",id);}
+fetch(DB+"/appareils/"+id+".json",{method:"PUT",body:"1"})
+.then(function(){return fetch(DB+"/appareils.json")})
+.then(function(r){return r.json()})
+.then(function(d){document.getElementById("telephones").textContent=(d?Object.keys(d).length:1).toLocaleString("fr-FR");})
+.catch(function(){document.getElementById("telephones").textContent="1";});}
 var imgs=["https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1400&q=80","https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=1400&q=80","https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=1400&q=80"];
 var k=0,im=document.getElementById("defil");
 function def(){im.style.opacity=0;setTimeout(function(){im.src=imgs[k];im.onload=function(){im.style.opacity=.35};k=(k+1)%imgs.length},400)}
